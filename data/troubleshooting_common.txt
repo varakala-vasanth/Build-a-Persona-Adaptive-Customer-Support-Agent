@@ -1,0 +1,228 @@
+COMMON TROUBLESHOOTING GUIDE
+=============================
+Browser Issues, Performance Problems, and Quick Fixes
+Last Updated: January 2025
+
+==============================
+SECTION 1: BROWSER ISSUES
+==============================
+
+CLEARING YOUR BROWSER CACHE AND COOKIES
+-----------------------------------------
+If the platform is not loading correctly, clearing your browser cache is the
+first and most effective troubleshooting step.
+
+Google Chrome:
+1. Press Ctrl+Shift+Delete (Windows/Linux) or Cmd+Shift+Delete (Mac)
+2. Set "Time range" to "All time"
+3. Check: "Cached images and files" and "Cookies and other site data"
+4. Click "Clear data"
+5. Close all Chrome windows and reopen
+6. Navigate back to app.example.com
+
+Mozilla Firefox:
+1. Press Ctrl+Shift+Delete (Windows/Linux) or Cmd+Shift+Delete (Mac)
+2. Set "Time range to clear" to "Everything"
+3. Check "Cache" and "Cookies"
+4. Click "OK"
+5. Restart Firefox
+
+Safari (Mac):
+1. Go to Safari menu > Preferences > Privacy
+2. Click "Manage Website Data"
+3. Search for "example.com" and click Remove
+4. Alternatively: Go to Develop menu > Empty Caches
+   (Enable Develop menu first: Preferences > Advanced > Show Develop menu)
+
+Microsoft Edge:
+1. Press Ctrl+Shift+Delete
+2. Set "Time range" to "All time"
+3. Check "Cached images and files" and "Cookies and other site data"
+4. Click "Clear now"
+
+AFTER CLEARING CACHE:
+- Log out and log back into your account
+- If using SSO, clear your identity provider's cookies too
+- Try in an Incognito/Private browsing window to confirm the cache was the issue
+
+
+BROWSER COMPATIBILITY
+----------------------
+Supported browsers (current version and one version behind):
+- Google Chrome (Recommended)
+- Mozilla Firefox
+- Microsoft Edge
+- Safari 16+
+
+NOT SUPPORTED:
+- Internet Explorer (any version)
+- Opera
+- Older Safari versions (below 15)
+
+CHECKING YOUR BROWSER VERSION:
+- Chrome: Settings > Help > About Google Chrome
+- Firefox: Help > About Firefox
+- Edge: Settings > Help and feedback > About Microsoft Edge
+
+UPDATE YOUR BROWSER:
+Out-of-date browsers may cause layout issues, broken features, or security warnings.
+Most browsers update automatically; manually trigger an update from the About page.
+
+
+BROWSER EXTENSIONS CONFLICTS
+------------------------------
+Some browser extensions (especially ad blockers, VPNs, or privacy tools) can
+interfere with the platform. To identify if an extension is causing issues:
+
+1. Open an Incognito/Private window (extensions are usually disabled here)
+2. Navigate to app.example.com and log in
+3. If the issue disappears, an extension is the cause
+
+To find the culprit:
+1. Disable all extensions: Settings > Extensions > turn off all
+2. Reload the platform
+3. Enable extensions one by one until the issue reappears
+
+Common problematic extensions:
+- uBlock Origin (can block API calls)
+- Privacy Badger (may block tracking scripts)
+- VPN extensions (can interfere with CORS headers)
+- LastPass / 1Password (form autofill conflicts on login page)
+
+SOLUTION: Add "app.example.com" and "api.example.com" to your extension whitelist.
+
+
+==============================
+SECTION 2: PAGE NOT LOADING
+==============================
+
+BLANK WHITE PAGE
+-----------------
+If you see a blank white screen when loading the app:
+
+1. Hard refresh the page: Ctrl+Shift+R (Windows) or Cmd+Shift+R (Mac)
+2. Clear browser cache (see Section 1)
+3. Check JavaScript is enabled:
+   - Chrome: Settings > Privacy and security > Site settings > JavaScript
+   - Ensure it is set to "Sites can use JavaScript"
+4. Check status.example.com for ongoing incidents
+5. Try a different browser
+
+LOADING SPINNER THAT NEVER STOPS
+----------------------------------
+If the loading indicator spins indefinitely:
+
+1. Check your internet connection (visit google.com to verify connectivity)
+2. Check if you are behind a corporate firewall or VPN that may block WebSocket connections
+   - The platform uses WebSockets for real-time updates
+   - Required: WebSocket connections to wss://ws.example.com on port 443
+3. Disable browser extensions temporarily
+4. Try clearing local storage:
+   - Open DevTools (F12)
+   - Go to Application > Local Storage > Clear all for example.com
+5. Log out, clear cookies, and log back in
+
+ERROR MESSAGES ON PAGE LOAD
+-----------------------------
+"Something went wrong — please refresh"
+- Temporary server error; wait 1-2 minutes and refresh
+
+"Your session has expired"
+- Session tokens expire after 24 hours of inactivity
+- Log in again to continue
+
+"Access denied"
+- Your account permissions may have changed
+- Contact your organization Admin to verify your role
+- Or your subscription may have lapsed — check Settings > Billing
+
+
+==============================
+SECTION 3: MOBILE APP ISSUES
+==============================
+
+APP CRASHING ON LAUNCH
+------------------------
+iOS:
+1. Force close the app: Swipe up from home screen and swipe away the app
+2. Restart your iPhone/iPad
+3. Check for app updates: App Store > Updates
+4. Delete and reinstall the app (your data is cloud-synced and will not be lost)
+
+Android:
+1. Force stop: Settings > Apps > Example Platform > Force Stop
+2. Clear app cache: Settings > Apps > Example Platform > Storage > Clear Cache
+3. Check for updates: Google Play Store
+4. Reinstall if problems persist
+
+PUSH NOTIFICATIONS NOT WORKING
+--------------------------------
+iOS:
+1. Settings > Notifications > Example Platform > Allow Notifications (toggle ON)
+2. Settings > Do Not Disturb — ensure it is off or Example Platform is in allowed apps
+3. In the app: Profile > Notification Settings > verify alert types are enabled
+
+Android:
+1. Settings > Apps > Example Platform > Notifications > Allow all notifications
+2. Battery optimization: Settings > Battery > Optimize battery usage — exclude Example Platform
+3. Background data: Settings > Data Usage > Example Platform — enable background data
+
+SYNC ISSUES (DATA NOT UPDATING)
+---------------------------------
+1. Pull down to refresh in any list view
+2. Ensure you have an active internet connection
+3. Log out and log back in to force a full data sync
+4. Check if others on your team see the same data — could be a permission issue
+
+
+==============================
+SECTION 4: PERFORMANCE ISSUES
+==============================
+
+SLOW PAGE LOADS
+----------------
+If pages take more than 5 seconds to load:
+
+1. Check your internet speed at fast.com (recommended: 10+ Mbps)
+2. Try a wired connection instead of Wi-Fi
+3. Close unused browser tabs — each tab uses memory
+4. Restart your browser
+5. Restart your computer if not done recently
+6. If on a corporate network, check with IT about bandwidth throttling
+
+DASHBOARD NOT UPDATING
+------------------------
+Real-time dashboards update via WebSockets. If your dashboard appears frozen:
+
+1. Check for an alert banner at the top of the screen indicating connectivity issues
+2. Refresh the page
+3. Check that WebSocket connections are not blocked by your firewall (port 443 WSS)
+4. Corporate proxies sometimes break WebSocket upgrades — work with IT to allowlist wss://ws.example.com
+
+EXPORT TAKES TOO LONG OR FAILS
+--------------------------------
+Large data exports can take several minutes. Best practices:
+1. Apply filters to reduce the dataset size before exporting
+2. Schedule exports during off-peak hours (before 9 AM or after 6 PM)
+3. For exports over 100,000 rows, use the API with pagination instead
+4. If export fails after 10 minutes, email support@example.com with your account email and the time of the attempt
+
+==============================
+SECTION 5: QUICK FIXES CHECKLIST
+==============================
+
+Before contacting support, try these steps in order:
+
+[ ] 1. Clear browser cache and cookies
+[ ] 2. Try Incognito/Private browsing window
+[ ] 3. Disable browser extensions
+[ ] 4. Try a different browser (Chrome is recommended)
+[ ] 5. Check status.example.com for known outages
+[ ] 6. Log out and log back in
+[ ] 7. Restart your browser
+[ ] 8. Restart your computer
+
+If none of the above resolves the issue, contact support:
+- Email: support@example.com
+- Include: Your account email, browser/OS version, steps to reproduce,
+  and a screenshot or screen recording if possible

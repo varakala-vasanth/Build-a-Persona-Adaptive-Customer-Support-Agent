@@ -1,0 +1,182 @@
+ONBOARDING GUIDE — GETTING STARTED WITH EXAMPLE PLATFORM
+==========================================================
+Welcome to Example Platform! This guide walks you through everything
+you need to do to get up and running within your first session.
+
+==========================================================
+STEP 1: CREATE YOUR ACCOUNT
+==========================================================
+
+1. Visit https://app.example.com/signup
+2. Enter your work email address and choose a strong password
+   (minimum 12 characters, at least one uppercase, number, and symbol)
+3. Check your inbox for a verification email — click "Verify Email"
+4. You will be redirected to the initial setup wizard
+
+Alternatively, sign up with:
+- Google Workspace account
+- GitHub account
+- Microsoft account
+
+==========================================================
+STEP 2: SET UP YOUR WORKSPACE
+==========================================================
+
+Your workspace is your team's shared environment.
+
+During setup:
+a) Enter your Organization Name (e.g., "Acme Corp" or "My Team")
+b) Select your primary use case:
+   - Software Development
+   - Marketing & Analytics
+   - Customer Support
+   - Data Engineering
+   - Other
+c) Choose your data residency region (US, EU, or APAC)
+d) Click "Create Workspace"
+
+Your workspace URL will be: https://app.example.com/workspace/<your-org-name>
+
+==========================================================
+STEP 3: INVITE YOUR TEAM
+==========================================================
+
+1. From the dashboard, click "Settings" in the left sidebar
+2. Select "Team Members"
+3. Click the blue "Invite Member" button
+4. Enter email addresses (one per line or comma-separated)
+5. Assign a role to each invitee:
+   - Owner: Full admin access
+   - Admin: Manage settings, billing, and members
+   - Developer: API access and data operations
+   - Viewer: Read-only access
+
+Invites expire after 72 hours. You can resend them from the same page.
+
+Team members will receive an email with a join link. First-time users
+will be prompted to set a password and configure their profile.
+
+==========================================================
+STEP 4: GENERATE YOUR FIRST API KEY
+==========================================================
+
+To interact with our REST API, you need an API key.
+
+1. Go to Settings > API Keys
+2. Click "Generate New Key"
+3. Give it a descriptive name (e.g., "Development Key" or "CI/CD Pipeline")
+4. Select the required permission scopes:
+   - read:data — Fetch records
+   - write:data — Create and update records
+   - admin:settings — Modify organization settings
+5. Click "Create Key"
+6. IMPORTANT: Copy the key immediately — it will only be shown once
+7. Store it securely (use a secrets manager, never hard-code it)
+
+To test your key:
+   curl -H "Authorization: Bearer YOUR_API_KEY" \
+        https://api.example.com/v1/ping
+
+Expected response: {"status": "ok", "authenticated": true}
+
+==========================================================
+STEP 5: INSTALL THE SDK (OPTIONAL)
+==========================================================
+
+We provide official SDKs for popular languages.
+
+Python:
+   pip install example-platform-sdk
+
+   from example_sdk import Client
+   client = Client(api_key="YOUR_API_KEY")
+
+Node.js:
+   npm install @example/platform-sdk
+
+   const { Client } = require('@example/platform-sdk');
+   const client = new Client({ apiKey: 'YOUR_API_KEY' });
+
+Java (Maven):
+   <dependency>
+     <groupId>com.example</groupId>
+     <artifactId>platform-sdk</artifactId>
+     <version>2.1.0</version>
+   </dependency>
+
+==========================================================
+STEP 6: CONNECT YOUR DATA SOURCES
+==========================================================
+
+Example Platform supports direct integrations with:
+
+Databases:
+- PostgreSQL, MySQL, Microsoft SQL Server
+- MongoDB, Redis
+- Google BigQuery, Amazon Redshift, Snowflake
+
+Cloud Storage:
+- Amazon S3
+- Google Cloud Storage
+- Azure Blob Storage
+
+SaaS Applications:
+- Salesforce, HubSpot
+- Stripe, PayPal
+- Slack, Jira
+
+To add a connection:
+1. Go to "Integrations" in the left sidebar
+2. Browse the catalog and click your data source
+3. Follow the provider-specific setup instructions
+4. Test the connection and click "Save"
+
+==========================================================
+STEP 7: EXPLORE THE DASHBOARD
+==========================================================
+
+Key Dashboard Areas:
+
+HOME: Overview of recent activity, quick stats, and alerts
+PROJECTS: Organize your work into projects (like folders)
+PIPELINES: Build and schedule data workflows
+REPORTS: Pre-built and custom analytics dashboards
+SETTINGS: Account, team, billing, and API configurations
+
+Keyboard Shortcuts:
+- Cmd+K (Mac) / Ctrl+K (Windows): Quick search and navigation
+- Cmd+/ (Mac) / Ctrl+/ (Windows): Open keyboard shortcuts reference
+- G then H: Go to Home
+- G then P: Go to Projects
+
+==========================================================
+STEP 8: FIRST-TIME CHECKLIST
+==========================================================
+
+Complete these tasks to finish your setup:
+
+[ ] Email address verified
+[ ] Workspace created
+[ ] At least one team member invited
+[ ] API key generated and saved securely
+[ ] SDK installed (if applicable)
+[ ] At least one data source connected
+[ ] First project created
+[ ] Profile photo and timezone configured
+
+==========================================================
+GETTING HELP
+==========================================================
+
+Documentation:  https://docs.example.com
+Community:      https://community.example.com
+Email Support:  support@example.com
+Status Page:    https://status.example.com
+
+Free plan users: Community support only
+Pro plan users: Email support, 48-hour response time
+Enterprise:     Dedicated account manager + phone support
+
+We are excited to have you on board. If you get stuck at any point
+during setup, email support@example.com — our team typically responds
+within one business day.

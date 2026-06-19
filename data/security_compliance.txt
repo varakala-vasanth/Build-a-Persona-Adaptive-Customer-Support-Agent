@@ -1,0 +1,197 @@
+SECURITY AND COMPLIANCE GUIDE
+==============================
+Example Platform — Security Practices and Regulatory Compliance
+Document Version: 2.1 | Last Updated: January 2025
+
+==============================
+1. DATA SECURITY OVERVIEW
+==============================
+
+Example Platform is built with security-first architecture. We implement
+multiple layers of protection to safeguard your data at rest and in transit.
+
+ENCRYPTION AT REST
+------------------
+- All data stored in our databases is encrypted using AES-256-GCM
+- Encryption keys are managed through AWS Key Management Service (KMS)
+- Keys are rotated automatically every 90 days
+- Customer data is stored in logically isolated namespaces per organization
+
+ENCRYPTION IN TRANSIT
+----------------------
+- All communications use TLS 1.2 or higher (TLS 1.3 preferred)
+- Weak cipher suites and protocols (SSLv3, TLS 1.0, TLS 1.1) are disabled
+- Certificate pinning is available for mobile SDK integrations
+- Internal service-to-service communication uses mutual TLS (mTLS)
+
+DATA ISOLATION
+---------------
+- Customer data is logically separated using organization-scoped access controls
+- No cross-tenant data access is possible by design
+- Database queries are always scoped to the authenticated organization's namespace
+- Our engineers require separate approval workflows to access production data
+
+
+==============================
+2. AUTHENTICATION AND ACCESS CONTROL
+==============================
+
+PASSWORD POLICY
+---------------
+All accounts must adhere to our minimum password requirements:
+- Minimum length: 12 characters
+- Must include: uppercase, lowercase, numeric, and special characters
+- Cannot reuse last 10 passwords
+- Maximum age: 90 days (configurable for Enterprise organizations)
+
+MULTI-FACTOR AUTHENTICATION (2FA)
+-----------------------------------
+- 2FA is available for all users via TOTP (Google Authenticator, Authy)
+- SMS-based 2FA is available as a backup option
+- Enterprise organizations can enforce mandatory 2FA via policy settings
+- 2FA recovery codes are provided at setup and should be stored securely
+
+API KEY SECURITY
+-----------------
+- API keys are stored as salted hashes — we cannot recover a key after creation
+- Each key has configurable permission scopes (principle of least privilege)
+- Keys can be IP-restricted to specific IP addresses or CIDR ranges
+- All API key usage is logged and available in your audit log
+- Rotate API keys immediately if compromise is suspected
+
+ROLE-BASED ACCESS CONTROL (RBAC)
+----------------------------------
+Roles and their permissions:
+- OWNER: All permissions, including organization deletion and ownership transfer
+- ADMIN: User management, billing, settings, all data operations
+- DEVELOPER: All data operations, API key management, no billing/user management
+- VIEWER: Read-only access to dashboards, reports, and data
+
+
+==============================
+3. COMPLIANCE CERTIFICATIONS
+==============================
+
+SOC 2 TYPE II
+--------------
+Example Platform has achieved SOC 2 Type II certification.
+- Audit period: January 2024 – December 2024
+- Trust Service Criteria: Security, Availability, Confidentiality
+- Auditor: Deloitte & Touche LLP
+- Report available upon request under NDA (Enterprise customers only)
+- Contact: compliance@example.com
+
+ISO 27001
+----------
+- Certified since: March 2023
+- Scope: Information security management for cloud platform operations
+- Renewal: Annual, next renewal: March 2025
+- Certificate available at: https://example.com/security/certificates
+
+GDPR (General Data Protection Regulation)
+-------------------------------------------
+We are GDPR-compliant and serve as a Data Processor for EU-based customers.
+
+Your rights as a data subject:
+- Right to Access: Request a copy of all personal data we hold
+- Right to Erasure: Request deletion of personal data ("right to be forgotten")
+- Right to Portability: Export your data in machine-readable format
+- Right to Rectification: Correct inaccurate personal data
+- Right to Object: Opt out of certain processing activities
+
+Data Processing Agreement (DPA):
+- A standard DPA is available at: https://example.com/legal/dpa
+- Sign the DPA digitally from your account settings: Settings > Legal > Data Processing Agreement
+- Enterprise customers may negotiate custom DPA terms
+
+EU Data Residency:
+- EU customers can select the eu-west-1 region to keep data within the EU
+- No EU customer data is transferred to non-EU regions without explicit consent and Standard Contractual Clauses (SCCs)
+
+CCPA (California Consumer Privacy Act)
+----------------------------------------
+California residents have rights under CCPA including:
+- Right to know what personal information is collected
+- Right to delete personal information
+- Right to opt-out of sale of personal information
+  (Note: We do not sell personal information to third parties)
+
+To exercise CCPA rights: Email privacy@example.com
+
+
+==============================
+4. INCIDENT RESPONSE
+==============================
+
+SECURITY BREACH PROTOCOL
+--------------------------
+In the event of a confirmed security breach affecting customer data:
+
+1. Containment (0-4 hours): Isolate affected systems to prevent spread
+2. Assessment (4-24 hours): Determine scope, affected customers, data types
+3. Notification (within 72 hours): Notify affected customers per GDPR Article 33
+4. Remediation: Patch vulnerabilities, rotate compromised credentials
+5. Post-Incident Report: Published within 30 days for affected customers
+
+Notification channels:
+- Direct email to account owner and billing contact
+- In-app notification banner
+- Status page update
+
+REPORTING A VULNERABILITY
+---------------------------
+We operate a responsible disclosure program.
+To report a security vulnerability:
+- Email: security@example.com
+- Include: Description, reproduction steps, potential impact
+- Response: We acknowledge within 24 hours and aim to patch within 30 days
+- Bug bounty: Eligible reports receive rewards from $100 to $10,000
+
+DO NOT: Post vulnerability details publicly before coordinating with us.
+
+
+==============================
+5. THIRD-PARTY SECURITY
+==============================
+
+SUBPROCESSORS
+--------------
+We use the following key subprocessors. A full list is maintained at:
+https://example.com/legal/subprocessors
+
+- Amazon Web Services (AWS): Cloud infrastructure and hosting
+- Stripe: Payment processing
+- SendGrid: Transactional email delivery
+- Datadog: Application performance monitoring
+- Cloudflare: DDoS protection and CDN
+
+All subprocessors are vetted annually and sign Data Processing Agreements.
+
+PENETRATION TESTING
+--------------------
+- Annual third-party penetration tests are conducted by certified firms
+- Findings are remediated within 30 days (critical) or 90 days (medium/low)
+- Penetration test executive summaries available to Enterprise customers upon request
+
+==============================
+6. DATA RETENTION AND DELETION
+==============================
+
+ACTIVE ACCOUNTS
+----------------
+- Customer data is retained as long as the account is active
+- Logs and audit trails are retained for 12 months (Pro) or 24 months (Enterprise)
+
+ACCOUNT CANCELLATION
+---------------------
+- After cancellation, data is retained for 30 days (grace period for reactivation)
+- After 30 days, all customer data is permanently deleted from production systems
+- Backups containing the data are purged within 90 days of deletion
+
+GDPR ERASURE REQUESTS
+-----------------------
+- Requests processed within 30 days
+- Confirmation email sent upon completion
+- Some data may be retained for legal/compliance reasons (e.g., financial records, 7 years)
+
+For any security or compliance questions, contact: security@example.com

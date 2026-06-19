@@ -1,0 +1,160 @@
+BILLING POLICY AND PAYMENT GUIDE
+==================================
+Last Updated: January 2025
+Version: 3.2
+
+1. SUBSCRIPTION PLANS AND PRICING
+===================================
+
+We offer three subscription tiers designed to fit businesses of every size.
+
+Free Plan:
+- Cost: $0/month
+- Users: Up to 3 team members
+- API Calls: 1,000/day
+- Storage: 5 GB
+- Support: Community forums only
+
+Pro Plan:
+- Cost: $49/month (billed monthly) or $39/month (billed annually)
+- Users: Up to 25 team members
+- API Calls: 10,000/day
+- Storage: 100 GB
+- Support: Email support with 48-hour response SLA
+
+Enterprise Plan:
+- Cost: Custom pricing (contact sales@example.com)
+- Users: Unlimited
+- API Calls: Unlimited
+- Storage: Unlimited
+- Support: Dedicated account manager, 4-hour SLA, phone support
+- Includes: SSO, custom contracts, SLA guarantees, audit logs
+
+
+2. BILLING CYCLES
+==================
+
+Monthly Billing:
+- Charges occur on the same calendar date each month (your subscription start date)
+- Example: If you subscribed on March 15, you are billed on the 15th of each month
+
+Annual Billing:
+- The full annual amount is charged upfront at the start of each year
+- Annual subscribers receive a 20% discount compared to monthly billing
+- Renewal reminders are sent 30 days before the annual renewal date
+
+Overage Charges:
+- API calls exceeding your plan limit are billed at $0.002 per additional request
+- Storage overages are billed at $0.10 per GB per month
+- Overage charges appear on your next monthly invoice
+
+
+3. PAYMENT METHODS
+===================
+
+Accepted Payment Methods:
+- Visa, Mastercard, American Express, Discover (credit and debit cards)
+- PayPal
+- Bank ACH Transfer (Enterprise plans only)
+- Purchase Orders (Enterprise plans with Net 30 terms)
+
+Updating Payment Information:
+1. Log into your account at dashboard.example.com
+2. Navigate to Settings > Billing > Payment Methods
+3. Click "Add Payment Method" or "Update Card"
+4. Enter new card details and click Save
+5. Set the new method as the default if required
+
+Failed Payments:
+- If a payment fails, we retry the charge after 3 days, then again after 7 days
+- After 3 failed attempts, the account is downgraded to the Free plan
+- Reactivation is immediate once a valid payment method is added and charged successfully
+- A $5.00 failed payment processing fee applies after the second failed attempt
+
+
+4. INVOICES AND RECEIPTS
+=========================
+
+Automatic Invoices:
+- PDF invoices are emailed to the billing contact address within 24 hours of each charge
+- Invoices include: subscription period, line items, taxes, and payment method last 4 digits
+
+Accessing Past Invoices:
+1. Go to Settings > Billing > Invoice History
+2. Filter by date range or download as CSV
+3. Click any invoice to download the PDF
+
+Invoice Disputes:
+- Invoice disputes must be submitted within 60 days of the invoice date
+- Email billing@example.com with: Invoice Number, dispute reason, and supporting documentation
+- Disputes are reviewed within 5-7 business days
+
+
+5. REFUND POLICY
+=================
+
+Monthly Subscriptions:
+- Monthly subscriptions are NON-REFUNDABLE after the billing date
+- Exception: First-time subscribers may request a full refund within 7 days of their first charge
+
+Annual Subscriptions:
+- Annual subscriptions may receive a pro-rated refund within the first 30 days
+- After 30 days, annual subscriptions are non-refundable
+- Pro-rated amount = (Remaining months / 12) x Annual price paid
+
+How to Request a Refund:
+1. Email billing@example.com with subject: "Refund Request - [Account Email]"
+2. Include: Account email, invoice number, reason for refund
+3. Refunds are processed within 5-10 business days
+4. Credit card refunds appear on statements within 3-5 additional business days
+
+Chargebacks:
+- Initiating a chargeback without first contacting our billing team may result in account suspension
+- We strongly encourage contacting support before disputing charges with your bank
+- Accounts with resolved disputes are fully reinstated upon chargeback withdrawal
+
+
+6. PLAN UPGRADES AND DOWNGRADES
+=================================
+
+Upgrading:
+- Upgrades take effect immediately
+- You are charged a pro-rated amount for the remainder of your billing cycle
+- Example: Upgrading from Pro ($49) to Enterprise ($199) on day 15 of a 30-day cycle
+  Pro-rated charge = ($199 - $49) x (15/30) = $75.00
+
+Downgrading:
+- Downgrades take effect at the end of the current billing cycle
+- You retain full access to current plan features until the cycle ends
+- No refund is issued for unused days on the current plan
+
+Cancellation:
+- Cancel anytime from Settings > Billing > Cancel Subscription
+- Access continues until the end of the paid billing period
+- Data is retained for 30 days after cancellation, then permanently deleted
+- Reactivation within 30 days restores all data
+
+
+7. TAXES
+=========
+
+- US customers: Sales tax is applied based on your billing address state
+- EU customers: VAT is applied per local regulations; provide your VAT ID to exclude VAT
+- Other regions: Taxes may apply based on local regulations
+- Tax-exempt organizations must submit exemption certificates to billing@example.com
+
+
+8. CONTACT BILLING SUPPORT
+============================
+
+Email: billing@example.com
+Hours: Monday-Friday, 9:00 AM - 6:00 PM EST
+Response Time: Within 2 business days (Pro), Same business day (Enterprise)
+
+For urgent billing issues outside business hours, Enterprise customers may call:
+Support Hotline: +1-800-555-0198 (Enterprise only)
+
+Please have ready:
+- Account email address
+- Invoice number (if applicable)
+- Description of the billing issue
